@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bskotq0cjhjb1"]
+
+[ext_resource type="Script" uid="uid://nqpjyacrtv73" path="res://Scripts/map.gd" id="1_ci6au"]
+[ext_resource type="Script" uid="uid://bj0km5vde24p3" path="res://Scripts/explanination.gd" id="2_26yhd"]
+[ext_resource type="Script" uid="uid://mrkqd8p5r6r6" path="res://Scripts/label.gd" id="3_p3ir5"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ci6au"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_26yhd"]
+sky_material = SubResource("ProceduralSkyMaterial_ci6au")
+
+[sub_resource type="Environment" id="Environment_p3ir5"]
+background_mode = 2
+sky = SubResource("Sky_26yhd")
+
+[node name="map" type="Node3D" unique_id=47124735]
+script = ExtResource("1_ci6au")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=203688839]
+environment = SubResource("Environment_p3ir5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1990397612]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="FusionSpawner" type="FusionSpawner" parent="." unique_id=1605178399]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=903155152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.8545365, 0)
+use_collision = true
+size = Vector3(10, 1, 10)
+script = ExtResource("2_26yhd")
+
+[node name="Label" type="Label" parent="." unique_id=534097545]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+script = ExtResource("3_p3ir5")

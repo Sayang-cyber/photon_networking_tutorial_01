@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://5jowdpwvyelk"]
+
+[ext_resource type="Script" uid="uid://c55vuq3f4n8qx" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hodmt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hodmt"]
+size = Vector3(0.89282227, 0.1340332, 0.53027344)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp7pu"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hodmt"]
+
+[node name="player" type="CharacterBody3D" unique_id=1073758864]
+script = ExtResource("1_v0iea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=963176730]
+mesh = SubResource("CapsuleMesh_hodmt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1029807220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016967773, 0.5346962, -0.25235868)
+mesh = SubResource("BoxMesh_hodmt")
+surface_material_override/0 = SubResource("StandardMaterial3D_hp7pu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1973024942]
+shape = SubResource("CapsuleShape3D_hodmt")
+
+[node name="FusionSharedReplicator" type="FusionSharedReplicator" parent="." unique_id=139235008]
+owner_mode = 1
+root_replication_mode = 1
+process_priority = -2147483647
+process_physics_priority = -2147483647
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=996565055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53944767, 0)
